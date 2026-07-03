@@ -1,0 +1,9 @@
+:root {
+  --bs-primary: #384a88;
+  --bs-primary-rgb: 56, 74, 136;
+}
+
+.btn-primary {
+  background-color: #384a88 !important;
+  border-color: #384a88 !important;
+}

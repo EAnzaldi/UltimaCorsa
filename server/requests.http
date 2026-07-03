@@ -1,0 +1,127 @@
+### Test API
+
+### Login con credenziali corrette
+POST http://localhost:3001/api/sessions
+Content-Type: application/json
+
+{
+  "username": "armadillo",
+  "password": "password"
+}
+
+### Login con credenziali corrette 2
+POST http://localhost:3001/api/sessions
+Content-Type: application/json
+
+{
+  "username": "schiocco",
+  "password": "password"
+}
+
+
+### Login con credenziali errate (password sbagliata)
+POST http://localhost:3001/api/sessions
+Content-Type: application/json
+
+{
+  "username": "armadillo",
+  "password": "wrongpassword"
+}
+
+### Login con utente inesistente
+POST http://localhost:3001/api/sessions
+Content-Type: application/json
+
+{
+  "username": "nonexistent",
+  "password": "password"
+}
+
+### Controlla sessione corrente (quando loggato)
+GET http://localhost:3001/api/sessions/current
+
+### Controlla sessione corrente (quando NON loggato)
+GET http://localhost:3001/api/sessions/current
+
+### Logout
+DELETE http://localhost:3001/api/sessions/current
+
+### Ottieni le routes solo se loggato
+GET http://localhost:3001/api/routes
+
+### Ottieni le top scores solo se loggato
+GET http://localhost:3001/api/users/topscores
+
+### Start the game
+POST http://localhost:3001/api/game/start
+
+### End the game
+
+### End the game - no path
+POST http://localhost:3001/api/game/end
+Content-Type: application/json
+
+{
+
+}
+
+### End the game - invalid path
+POST http://localhost:3001/api/game/end
+Content-Type: application/json
+
+{
+  "path": "invalid"
+}
+
+### End the game - empty path
+POST http://localhost:3001/api/game/end
+Content-Type: application/json
+
+{
+  "path": []
+}
+
+### End the game - no stations and line in object
+POST http://localhost:3001/api/game/end
+Content-Type: application/json
+
+{
+  "path": [
+    {
+    }
+  ]
+}
+
+### End the game with a valid path
+
+### End the game - path with non-existent start station
+
+### End the game - path with non-existent end station
+
+### End the game - non-consecutive stations
+
+### End the game - non-existent route
+
+### End the game - same route repeated
+POST http://localhost:3001/api/game/end
+Content-Type: application/json
+
+{
+  "path": [
+    {
+      "station1ID": 11,
+      "station2ID": 14,
+      "lID": 5
+    },
+    {
+      "station1ID": 14,
+      "station2ID": 13,
+      "lID": 5
+    },
+    {
+      "station1ID": 12,
+      "station2ID": 7,
+      "lID": 2
+    }
+  ]
+}
